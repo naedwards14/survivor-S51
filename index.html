@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 20; // Ep8: Kilby+Kristin out; Jelly plays idol; Lewis+Sharonda immunity
+        const DATA_VERSION = 21; // Ep9: Lewis out; Carter immunity; Thien An/Devin/Mike P/Eric/Lewis team reward
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -423,7 +423,7 @@ const SurvivorLeague = () => {
                 { name:"Rob",      tribe:"Quit",      originalTribe:"Savu", eliminated:true,  eliminatedWeek:3,    advantages:[] },
                 { name:"Sharonda", tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
                 // ── EXILE ──
-                { name:"Lewis",    tribe:"Dina",      originalTribe:"Exile", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Lewis",    tribe:"Voted Out", originalTribe:"Exile", eliminated:true,  eliminatedWeek:9,    advantages:[] },
             ],
             weeklyScores: {
                 1: {
@@ -482,7 +482,14 @@ const SurvivorLeague = () => {
                     "Kristin":1.0,"Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":3.0,
                     "Lewis":3.0
                 },
-                ...Object.fromEntries(Array.from({length:5},(_,i)=>[i+9, Object.fromEntries([
+                9: {
+                    "Aaliyah":0,  "Thien An":2.0, "Jelly":1.0,  "Brady":0,    "Kilby":0,
+                    "Devin":2.0,  "Jenna":0,       "Maggie":1.0, "Mike P":2.0, "Patt":0,
+                    "Alexis":0,   "Ana":0,          "Carter":3.0, "Cristian":1.0,"Eric":2.0,
+                    "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":1.0,
+                    "Lewis":1.5
+                },
+                ...Object.fromEntries(Array.from({length:4},(_,i)=>[i+10, Object.fromEntries([
                     "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
                     "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
                 ].map(n=>[n,0]))]))
@@ -672,7 +679,30 @@ const SurvivorLeague = () => {
                     "Sharonda": { postmerge_survive:true, individual_immunity:true },
                     "Lewis":    { postmerge_survive:true, individual_immunity:true },
                 },
-                ...Object.fromEntries(Array.from({length:5},(_,i)=>[i+9, Object.fromEntries([
+                9: {
+                    "Aaliyah":  {},
+                    "Thien An": { team_reward:true, postmerge_survive:true },
+                    "Jelly":    { postmerge_survive:true },
+                    "Brady":    {},
+                    "Kilby":    {},
+                    "Devin":    { team_reward:true, postmerge_survive:true },
+                    "Jenna":    {},
+                    "Maggie":   { postmerge_survive:true },
+                    "Mike P":   { team_reward:true, postmerge_survive:true },
+                    "Patt":     {},
+                    "Alexis":   {},
+                    "Ana":      {},
+                    "Carter":   { individual_immunity:true, postmerge_survive:true },
+                    "Cristian": { postmerge_survive:true },
+                    "Eric":     { team_reward:true, postmerge_survive:true },
+                    "Kristin":  {},
+                    "Linnea":   {},
+                    "Ori":      {},
+                    "Rob":      {},
+                    "Sharonda": { postmerge_survive:true },
+                    "Lewis":    { team_reward:true, taken_reward:true, shot_in_dark:true, voted_out:true },
+                },
+                ...Object.fromEntries(Array.from({length:4},(_,i)=>[i+10, Object.fromEntries([
                     "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
                     "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
                 ].map(n=>[n,{}]))]))
@@ -706,6 +736,7 @@ const SurvivorLeague = () => {
                 "Jack":[],"Dale":[],"Sue":[],"Charlie":[]
             },
             eliminationTimeline: [
+                { week:9, contestant:"Lewis",   reason:"Lewis was eliminated in Episode 9. His team won a reward (+1 pt) and Carter took him on the individual reward (+1 pt), but at tribal Lewis went home without playing his Shot in the Dark (−0.5 pts). Total: 1.5 pts. Carter won individual immunity (+2 pts); Thien An, Devin, Mike P, and Eric each earned the team reward (+1 pt). Nine players remain." },
                 { week:8, contestant:"Kilby",   reason:"Danny Kilby was eliminated in Episode 8's double boot. Jelly played her Hidden Idol nullifying all 8 votes cast against Jelly and Devin. Cristian's Shot in the Dark drew SAFE, protecting him and Carter (1 vote each saved = 0.5 pts each). Kristin's SitD was NOT SAFE. All valid votes landed on Kilby and Kristin, sending both home. Lewis and Sharonda each won individual immunity (+2 pts). Jelly's idol is now void." },
                 { week:8, contestant:"Kristin", reason:"Kristin Flickinger was eliminated in Episode 8's double boot alongside Kilby. She was taken on an individual reward before tribal (+1 pt), earning her only points of the episode. She played her Shot in the Dark (drew NOT SAFE — no penalty since she used it). Valid votes counted against her and Kilby, eliminating both. Her tethered idol (held by Sharonda) is now void." },
                 { week:7, contestant:"Brady",   reason:"Brady Booker was the first post-merge boot in Episode 7 — the merge episode. He chose not to play his Shot in the Dark (−0.5 pts) and earned the title quote (+0.25 pts). He also won a mini reward (+0.5 pts) earlier that episode. His Extra Vote is now void. Mike P won individual immunity; Carter held his idol at tribal (+1 pt); Devin's Extra Vote scored (+0.5 pts); Jelly and Carter still hold their Hidden Idols going forward." },
