@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 21; // Ep9: Lewis out; Carter immunity; Thien An/Devin/Mike P/Eric/Lewis team reward
+        const DATA_VERSION = 22; // Ep9 fix: Devin extra vote gone (played at Ep9 tribal); Carter sole advantage holder
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -406,7 +406,7 @@ const SurvivorLeague = () => {
                 { name:"Jelly",    tribe:"Savu",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Brady",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:7,    advantages:[] },
                 { name:"Kilby",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:8,    advantages:[] },
-                { name:"Devin",    tribe:"Savu",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:["Extra Vote"] },
+                { name:"Devin",    tribe:"Savu",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Jenna",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:4,    advantages:[] },
                 { name:"Maggie",   tribe:"Toka",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Mike P",   tribe:"Toka",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
