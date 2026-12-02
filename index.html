@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 24; // Ep10: Carter+Maggie out (double boot); Carter votes out with idol; Cristian immunity+reward
+        const DATA_VERSION = 25; // Ep10 + attendance points through Ep10 added
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -760,10 +760,26 @@ const SurvivorLeague = () => {
                 { player:"Lindsay",      picks:["Patt","Sharonda","Maggie","Cristian","Thien An","Kilby"], left:0 },
             ],
             attendanceData: {
-                "Neil":[],"Julie":[],"Lindsay":[],"Jason":[],"Debbie":[],
-                "David":[],"Shannon/Tyler":[],"Jenny":[],"Alex":[],"Mel":[],"Brett/Emma":[],
-                "Dan":[],"Danielle":[],"Gab":[],"Grayson":[],"Jenn":[],
-                "Jack":[],"Dale":[],"Sue":[],"Charlie":[]
+                "Jack":        [2,2,0,0,0,0,2,0,0,0],
+                "Mel":         [2,0,2,2,2,2,2,2,2,2],
+                "Julie":       [2,2,2,2,2,2,2,2,0,2],
+                "Neil":        [2,2,2,2,2,2,2,2,0,2],
+                "Grayson":     [2,2,2,0,2,2,2,0,2,0],
+                "Brett/Emma":  [2,0,0,0,0,2,0,0,0,0],
+                "Dan":         [2,2,2,2,2,0,2,2,2,2],
+                "Dale":        [2,0,2,0,0,0,0,0,0,0],
+                "Charlie":     [2,2,0,0,2,2,0,2,0,2],
+                "Jenn":        [2,0,0,0,0,0,0,0,0,0],
+                "Sue":         [2,2,2,0,2,2,0,2,2,2],
+                "Jason":       [2,2,2,2,2,2,0,2,2,2],
+                "Jenny":       [2,2,2,2,2,0,2,2,0,2],
+                "Gab":         [2,2,0,0,0,0,2,0,0,0],
+                "David":       [2,2,2,2,2,0,2,2,0,0],
+                "Shannon/Tyler":[2,2,2,2,2,2,2,2,2,2],
+                "Danielle":    [2,2,0,0,0,0,0,0,0,0],
+                "Debbie":      [2,2,2,2,2,2,2,0,0,0],
+                "Alex":        [2,2,2,2,2,2,2,2,2,2],
+                "Lindsay":     [2,2,2,2,2,2,0,2,2,2],
             },
             eliminationTimeline: [
                 { week:10, contestant:"Carter", reason:"Carter Krull was voted out in Episode 10's double elimination with his Hidden Idol in his pocket (−3 pts). He had the idol at tribal (+1 pt), earned the title quote (+0.25 pts), and was taken on an individual reward before tribal (+1 pt). He chose not to play his Shot in the Dark (−0.5 pts). Cristian won both individual immunity and an individual reward (+2 pts each); Mike P also won individual immunity. No advantages remain in the game." },
