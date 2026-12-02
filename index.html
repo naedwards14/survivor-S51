@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 22; // Ep9 fix: Devin extra vote gone (played at Ep9 tribal); Carter sole advantage holder
+        const DATA_VERSION = 23; // Ep10: Carter+Maggie out (double boot); Carter votes out with idol; Cristian immunity+reward
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -485,7 +485,7 @@ const SurvivorLeague = () => {
                 9: {
                     "Aaliyah":0,  "Thien An":2.0, "Jelly":1.0,  "Brady":0,    "Kilby":0,
                     "Devin":2.0,  "Jenna":0,       "Maggie":1.0, "Mike P":2.0, "Patt":0,
-                    "Alexis":0,   "Ana":0,          "Carter":3.0, "Cristian":1.0,"Eric":2.0,
+                    "Alexis":0,   "Ana":0,          "Carter":3.0, "Cristian":1.0,"Eric":2.25,
                     "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":1.0,
                     "Lewis":1.5
                 },
