@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 23; // Ep10: Carter+Maggie out (double boot); Carter votes out with idol; Cristian immunity+reward
+        const DATA_VERSION = 24; // Ep10: Carter+Maggie out (double boot); Carter votes out with idol; Cristian immunity+reward
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
