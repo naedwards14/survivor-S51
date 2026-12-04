@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 25; // Ep10 + attendance points through Ep10 added
+        const DATA_VERSION = 27; // Carter gave idol to Cristian at Ep10 tribal; no voted_idol penalty; Cristian holds idol
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -415,7 +415,7 @@ const SurvivorLeague = () => {
                 { name:"Alexis",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:5,    advantages:[] },
                 { name:"Ana",      tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:2,    advantages:[] },
                 { name:"Carter",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:10,   advantages:[] },
-                { name:"Cristian", tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Cristian", tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:["Hidden Idol"] },
                 { name:"Eric",     tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Kristin",  tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:8,    advantages:[] },
                 { name:"Linnea",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:5,    advantages:[] },
@@ -449,7 +449,7 @@ const SurvivorLeague = () => {
                 },
                 4: {
                     "Aaliyah":0, "Thien An":0.5, "Jelly":0.75, "Brady":0.5, "Kilby":1.0,
-                    "Devin":0.75, "Jenna":-0.5, "Maggie":0.5, "Mike P":0.5, "Patt":0,
+                    "Devin":1.25, "Jenna":-0.5, "Maggie":0.5, "Mike P":0.5, "Patt":0,
                     "Alexis":0.75, "Ana":0, "Carter":0.5, "Cristian":1.0, "Eric":1.25,
                     "Kristin":0.5, "Linnea":1.0, "Ori":0.75, "Rob":0, "Sharonda":1.0,
                     "Lewis":1.0
@@ -463,7 +463,7 @@ const SurvivorLeague = () => {
                 },
                 6: {
                     "Aaliyah":0, "Thien An":1.0, "Jelly":1.75, "Brady":1.0,  "Kilby":0.5,
-                    "Devin":0.75,"Jenna":0,       "Maggie":1.0, "Mike P":1.0, "Patt":0,
+                    "Devin":1.25,"Jenna":0,       "Maggie":1.0, "Mike P":1.0, "Patt":0,
                     "Alexis":0,  "Ana":0,          "Carter":1.0, "Cristian":0.5,"Eric":0.75,
                     "Kristin":1.0,"Linnea":0,      "Ori":0,      "Rob":0,      "Sharonda":0.5,
                     "Lewis":0.5
@@ -484,7 +484,7 @@ const SurvivorLeague = () => {
                 },
                 9: {
                     "Aaliyah":0,  "Thien An":2.0, "Jelly":1.0,  "Brady":0,    "Kilby":0,
-                    "Devin":2.0,  "Jenna":0,       "Maggie":1.0, "Mike P":2.0, "Patt":0,
+                    "Devin":2.5,  "Jenna":0,       "Maggie":1.0, "Mike P":2.0, "Patt":0,
                     "Alexis":0,   "Ana":0,          "Carter":3.0, "Cristian":1.0,"Eric":2.25,
                     "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":1.0,
                     "Lewis":1.5
@@ -492,7 +492,7 @@ const SurvivorLeague = () => {
                 10: {
                     "Aaliyah":0,  "Thien An":2.0, "Jelly":2.0,   "Brady":0,    "Kilby":0,
                     "Devin":2.0,  "Jenna":0,       "Maggie":0.5,  "Mike P":4.0, "Patt":0,
-                    "Alexis":0,   "Ana":0,          "Carter":-1.25,"Cristian":5.0,"Eric":2.0,
+                    "Alexis":0,   "Ana":0,          "Carter":1.75, "Cristian":6.0,"Eric":2.0,
                     "Kristin":0,  "Linnea":0,       "Ori":0,       "Rob":0,      "Sharonda":3.0,
                     "Lewis":0
                 },
@@ -577,7 +577,7 @@ const SurvivorLeague = () => {
                     "Jelly":    { premerge_survive:true },
                     "Brady":    { second_immunity:true },
                     "Kilby":    { team_immunity:true },
-                    "Devin":    { premerge_survive:true },
+                    "Devin":    { premerge_survive:true, advantage_tribal:true },
                     "Jenna":    { sitd_goes_home:true },
                     "Maggie":   { second_immunity:true },
                     "Mike P":   { second_immunity:true },
@@ -623,7 +623,7 @@ const SurvivorLeague = () => {
                     "Jelly":    { premerge_survive:true, idol_tribal:true },
                     "Brady":    { team_immunity:true },
                     "Kilby":    { second_immunity:true },
-                    "Devin":    { premerge_survive:true },
+                    "Devin":    { premerge_survive:true, advantage_tribal:true },
                     "Jenna":    {},
                     "Maggie":   { team_immunity:true },
                     "Mike P":   { team_immunity:true },
@@ -692,7 +692,7 @@ const SurvivorLeague = () => {
                     "Jelly":    { postmerge_survive:true },
                     "Brady":    {},
                     "Kilby":    {},
-                    "Devin":    { team_reward:true, postmerge_survive:true },
+                    "Devin":    { team_reward:true, postmerge_survive:true, advantage_tribal:true },
                     "Jenna":    {},
                     "Maggie":   { postmerge_survive:true },
                     "Mike P":   { team_reward:true, postmerge_survive:true },
@@ -722,8 +722,8 @@ const SurvivorLeague = () => {
                     "Patt":     {},
                     "Alexis":   {},
                     "Ana":      {},
-                    "Carter":   { taken_reward:true, idol_tribal:true, title_quote:true, shot_in_dark:true, voted_idol:true, voted_out:true },
-                    "Cristian": { individual_immunity:true, individual_reward:true, postmerge_survive:true },
+                    "Carter":   { taken_reward:true, idol_tribal:true, title_quote:true, shot_in_dark:true, voted_out:true },
+                    "Cristian": { individual_immunity:true, individual_reward:true, postmerge_survive:true, idol_tribal:true },
                     "Eric":     { team_reward:true, postmerge_survive:true },
                     "Kristin":  {},
                     "Linnea":   {},
@@ -782,7 +782,7 @@ const SurvivorLeague = () => {
                 "Lindsay":     [2,2,2,2,2,2,0,2,2,2],
             },
             eliminationTimeline: [
-                { week:10, contestant:"Carter", reason:"Carter Krull was voted out in Episode 10's double elimination with his Hidden Idol in his pocket (−3 pts). He had the idol at tribal (+1 pt), earned the title quote (+0.25 pts), and was taken on an individual reward before tribal (+1 pt). He chose not to play his Shot in the Dark (−0.5 pts). Cristian won both individual immunity and an individual reward (+2 pts each); Mike P also won individual immunity. No advantages remain in the game." },
+                { week:10, contestant:"Carter", reason:"Carter Krull was voted out in Episode 10's double elimination, but passed his Hidden Idol to Cristian at tribal before the vote — no −3 penalty. He had the idol at tribal (+1 pt), earned the title quote (+0.25 pts), and was taken on an individual reward before tribal (+1 pt). He chose not to play his Shot in the Dark (−0.5 pts). Cristian won both individual immunity and an individual reward (+2 pts each), received Carter's idol (+1 pt), and now holds a Hidden Idol going forward. Mike P also won individual immunity." },
                 { week:10, contestant:"Maggie",  reason:"Maggie was eliminated alongside Carter in Episode 10's double boot. She was taken on a reward before tribal (+1 pt) but went home without playing her Shot in the Dark (−0.5 pts), earning 0.5 pts total. Seven players remain." },
                 { week:9, contestant:"Lewis",   reason:"Lewis was eliminated in Episode 9. His team won a reward (+1 pt) and Carter took him on the individual reward (+1 pt), but at tribal Lewis went home without playing his Shot in the Dark (−0.5 pts). Total: 1.5 pts. Carter won individual immunity (+2 pts); Thien An, Devin, Mike P, and Eric each earned the team reward (+1 pt). Nine players remain." },
                 { week:8, contestant:"Kilby",   reason:"Danny Kilby was eliminated in Episode 8's double boot. Jelly played her Hidden Idol nullifying all 8 votes cast against Jelly and Devin. Cristian's Shot in the Dark drew SAFE, protecting him and Carter (1 vote each saved = 0.5 pts each). Kristin's SitD was NOT SAFE. All valid votes landed on Kilby and Kristin, sending both home. Lewis and Sharonda each won individual immunity (+2 pts). Jelly's idol is now void." },
