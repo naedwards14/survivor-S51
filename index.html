@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 28; // Ep11 attendance added
+        const DATA_VERSION = 29; // Ep11 scored; Cristian voted out with idol; no advantages remain
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -415,7 +415,7 @@ const SurvivorLeague = () => {
                 { name:"Alexis",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:5,    advantages:[] },
                 { name:"Ana",      tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:2,    advantages:[] },
                 { name:"Carter",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:10,   advantages:[] },
-                { name:"Cristian", tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:["Hidden Idol"] },
+                { name:"Cristian", tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:11,   advantages:[] },
                 { name:"Eric",     tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Kristin",  tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:8,    advantages:[] },
                 { name:"Linnea",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:5,    advantages:[] },
@@ -496,7 +496,14 @@ const SurvivorLeague = () => {
                     "Kristin":0,  "Linnea":0,       "Ori":0,       "Rob":0,      "Sharonda":3.0,
                     "Lewis":0
                 },
-                ...Object.fromEntries(Array.from({length:3},(_,i)=>[i+11, Object.fromEntries([
+                11: {
+                    "Aaliyah":0,  "Thien An":1.0, "Jelly":2.0,  "Brady":0,    "Kilby":0,
+                    "Devin":1.0,  "Jenna":0,       "Maggie":0,   "Mike P":1.0, "Patt":0,
+                    "Alexis":0,   "Ana":0,          "Carter":0,   "Cristian":-3.5,"Eric":1.25,
+                    "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":3.5,
+                    "Lewis":0
+                },
+                ...Object.fromEntries(Array.from({length:2},(_,i)=>[i+12, Object.fromEntries([
                     "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
                     "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
                 ].map(n=>[n,0]))]))
@@ -732,7 +739,25 @@ const SurvivorLeague = () => {
                     "Sharonda": { team_reward:true, postmerge_survive:true, taken_reward:true },
                     "Lewis":    {},
                 },
-                ...Object.fromEntries(Array.from({length:3},(_,i)=>[i+11, Object.fromEntries([
+                11: {
+                    "Aaliyah":  {},
+                    "Thien An": { postmerge_survive:true },
+                    "Jelly":    { taken_reward:true, postmerge_survive:true },
+                    "Brady":    {},
+                    "Kilby":    {},
+                    "Devin":    { postmerge_survive:true },
+                    "Jenna":    {},
+                    "Maggie":   {},
+                    "Mike P":   { postmerge_survive:true },
+                    "Patt":     {},
+                    "Alexis":   {}, "Ana":      {}, "Carter":   {},
+                    "Cristian": { voted_idol:true, shot_in_dark:true, voted_out:true },
+                    "Eric":     { postmerge_survive:true, title_quote:true },
+                    "Kristin":  {}, "Linnea":   {}, "Ori":      {}, "Rob":      {},
+                    "Sharonda": { individual_immunity:true, postmerge_survive:true, mini_reward:true },
+                    "Lewis":    {},
+                },
+                ...Object.fromEntries(Array.from({length:2},(_,i)=>[i+12, Object.fromEntries([
                     "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
                     "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
                 ].map(n=>[n,{}]))]))
@@ -782,6 +807,7 @@ const SurvivorLeague = () => {
                 "Lindsay":     [2,2,2,2,2,2,0,2,2,2,2],
             },
             eliminationTimeline: [
+                { week:11, contestant:"Cristian", reason:"Cristian Cardenas was voted out in Episode 11 with Carter's Hidden Idol in his pocket (−3 pts). He chose not to play his Shot in the Dark (−0.5 pts). Sharonda won individual immunity (+2 pts) and took Jelly on reward (+1 pt each). Eric earned the title quote (+0.25 pts). No advantages remain in the game. Six players remain." },
                 { week:10, contestant:"Carter", reason:"Carter Krull was voted out in Episode 10's double elimination, but passed his Hidden Idol to Cristian at tribal before the vote — no −3 penalty. He had the idol at tribal (+1 pt), earned the title quote (+0.25 pts), and was taken on an individual reward before tribal (+1 pt). He chose not to play his Shot in the Dark (−0.5 pts). Cristian won both individual immunity and an individual reward (+2 pts each), received Carter's idol (+1 pt), and now holds a Hidden Idol going forward. Mike P also won individual immunity." },
                 { week:10, contestant:"Maggie",  reason:"Maggie was eliminated alongside Carter in Episode 10's double boot. She was taken on a reward before tribal (+1 pt) but went home without playing her Shot in the Dark (−0.5 pts), earning 0.5 pts total. Seven players remain." },
                 { week:9, contestant:"Lewis",   reason:"Lewis was eliminated in Episode 9. His team won a reward (+1 pt) and Carter took him on the individual reward (+1 pt), but at tribal Lewis went home without playing his Shot in the Dark (−0.5 pts). Total: 1.5 pts. Carter won individual immunity (+2 pts); Thien An, Devin, Mike P, and Eric each earned the team reward (+1 pt). Nine players remain." },
