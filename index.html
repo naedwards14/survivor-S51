@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 29; // Ep11 scored; Cristian voted out with idol; no advantages remain
+        const DATA_VERSION = 30; // Ep12 scored; Thien An out via shot in the dark
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -402,7 +402,7 @@ const SurvivorLeague = () => {
             contestants: [
                 // ── TOKA TRIBE (Yellow) ──
                 { name:"Aaliyah",  tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:1,    advantages:[] },
-                { name:"Thien An", tribe:"Toka",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Thien An", tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:12,   advantages:[] },
                 { name:"Jelly",    tribe:"Savu",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Brady",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:7,    advantages:[] },
                 { name:"Kilby",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:8,    advantages:[] },
@@ -503,7 +503,14 @@ const SurvivorLeague = () => {
                     "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":3.5,
                     "Lewis":0
                 },
-                ...Object.fromEntries(Array.from({length:2},(_,i)=>[i+12, Object.fromEntries([
+                12: {
+                    "Aaliyah":0,  "Thien An":-0.5,"Jelly":3.25, "Brady":0,    "Kilby":0,
+                    "Devin":1.0,  "Jenna":0,       "Maggie":0,   "Mike P":4.0, "Patt":0,
+                    "Alexis":0,   "Ana":0,          "Carter":0,   "Cristian":0, "Eric":1.0,
+                    "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":2.0,
+                    "Lewis":0
+                },
+                ...Object.fromEntries(Array.from({length:1},(_,i)=>[i+13, Object.fromEntries([
                     "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
                     "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
                 ].map(n=>[n,0]))]))
@@ -757,7 +764,24 @@ const SurvivorLeague = () => {
                     "Sharonda": { individual_immunity:true, postmerge_survive:true, mini_reward:true },
                     "Lewis":    {},
                 },
-                ...Object.fromEntries(Array.from({length:2},(_,i)=>[i+12, Object.fromEntries([
+                12: {
+                    "Aaliyah":  {},
+                    "Thien An": { shot_in_dark:true, voted_out:true },
+                    "Jelly":    { individual_reward:true, title_quote:true, postmerge_survive:true },
+                    "Brady":    {},
+                    "Kilby":    {},
+                    "Devin":    { postmerge_survive:true },
+                    "Jenna":    {},
+                    "Maggie":   {},
+                    "Mike P":   { individual_immunity:true, taken_reward:true, postmerge_survive:true },
+                    "Patt":     {},
+                    "Alexis":   {}, "Ana":      {}, "Carter":   {}, "Cristian": {},
+                    "Eric":     { postmerge_survive:true },
+                    "Kristin":  {}, "Linnea":   {}, "Ori":      {}, "Rob":      {},
+                    "Sharonda": { taken_reward:true, postmerge_survive:true },
+                    "Lewis":    {},
+                },
+                ...Object.fromEntries(Array.from({length:1},(_,i)=>[i+13, Object.fromEntries([
                     "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
                     "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
                 ].map(n=>[n,{}]))]))
@@ -807,6 +831,7 @@ const SurvivorLeague = () => {
                 "Lindsay":     [2,2,2,2,2,2,0,2,2,2,2],
             },
             eliminationTimeline: [
+                { week:12, contestant:"Thien An", reason:"Thien An was voted out in Episode 12 and went home with her Shot in the Dark unplayed (−0.5 pts), earning no survival points. Jelly won the individual reward (+2 pts) and the title quote (+0.25 pts); Mike P won individual immunity (+2 pts) and was taken on reward (+1 pt) alongside Sharonda. Five players remain." },
                 { week:11, contestant:"Cristian", reason:"Cristian Cardenas was voted out in Episode 11 with Carter's Hidden Idol in his pocket (−3 pts). He chose not to play his Shot in the Dark (−0.5 pts). Sharonda won individual immunity (+2 pts) and took Jelly on reward (+1 pt each). Eric earned the title quote (+0.25 pts). No advantages remain in the game. Six players remain." },
                 { week:10, contestant:"Carter", reason:"Carter Krull was voted out in Episode 10's double elimination, but passed his Hidden Idol to Cristian at tribal before the vote — no −3 penalty. He had the idol at tribal (+1 pt), earned the title quote (+0.25 pts), and was taken on an individual reward before tribal (+1 pt). He chose not to play his Shot in the Dark (−0.5 pts). Cristian won both individual immunity and an individual reward (+2 pts each), received Carter's idol (+1 pt), and now holds a Hidden Idol going forward. Mike P also won individual immunity." },
                 { week:10, contestant:"Maggie",  reason:"Maggie was eliminated alongside Carter in Episode 10's double boot. She was taken on a reward before tribal (+1 pt) but went home without playing her Shot in the Dark (−0.5 pts), earning 0.5 pts total. Seven players remain." },
