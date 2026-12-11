@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 30; // Ep12 scored; Thien An out via shot in the dark
+        const DATA_VERSION = 31; // Attendance through Ep12 synced to sheet
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -809,26 +809,26 @@ const SurvivorLeague = () => {
                 { player:"Lindsay",      picks:["Patt","Sharonda","Maggie","Cristian","Thien An","Kilby"], left:0 },
             ],
             attendanceData: {
-                "Jack":        [2,2,0,0,0,0,2,0,0,0,0],
-                "Mel":         [2,0,2,2,2,2,2,2,2,2,2],
-                "Julie":       [2,2,2,2,2,2,2,2,0,2,2],
-                "Neil":        [2,2,2,2,2,2,2,2,0,2,2],
-                "Grayson":     [2,2,2,0,2,2,2,0,2,0,0],
-                "Brett/Emma":  [2,0,0,0,0,2,0,0,0,0,0],
-                "Dan":         [2,2,2,2,2,0,2,2,2,2,0],
-                "Dale":        [2,0,2,0,0,0,0,0,0,0,0],
-                "Charlie":     [2,2,0,0,2,2,0,2,0,2,0],
-                "Jenn":        [2,0,0,0,0,0,0,0,0,0,0],
-                "Sue":         [2,2,2,0,2,2,0,2,2,2,2],
-                "Jason":       [2,2,2,2,2,2,0,2,2,2,2],
-                "Jenny":       [2,2,2,2,2,0,2,2,0,2,0],
-                "Gab":         [2,2,0,0,0,0,2,0,0,0,0],
-                "David":       [2,2,2,2,2,0,2,2,0,0,0],
-                "Shannon/Tyler":[2,2,2,2,2,2,2,2,2,2,2],
-                "Danielle":    [2,2,0,0,0,0,0,0,0,0,0],
-                "Debbie":      [2,2,2,2,2,2,2,0,0,0,2],
-                "Alex":        [2,2,2,2,2,2,2,2,2,2,2],
-                "Lindsay":     [2,2,2,2,2,2,0,2,2,2,2],
+                "Jack": [2,2,0,0,0,0,2,0,0,0,0,0],
+                "Mel": [2,0,2,2,2,2,2,2,2,2,2,2],
+                "Julie": [2,2,2,2,2,2,2,2,0,2,0,2],
+                "Neil": [2,2,2,2,2,2,2,2,0,2,0,2],
+                "Grayson": [2,2,2,0,2,2,2,0,2,0,0,0],
+                "Brett/Emma": [2,0,0,0,0,2,0,0,0,0,0,0],
+                "Dan": [2,2,2,2,2,0,2,2,2,2,2,2],
+                "Dale": [2,0,2,0,0,0,0,0,0,0,0,0],
+                "Charlie": [2,2,0,0,2,2,0,2,0,2,2,0],
+                "Jenn": [2,0,0,0,0,0,0,0,0,0,0,0],
+                "Sue": [2,2,2,0,2,2,0,2,2,2,2,0],
+                "Jason": [2,2,2,2,2,2,0,2,2,2,2,2],
+                "Jenny": [2,2,2,2,2,0,2,2,0,2,2,0],
+                "Gab": [2,2,0,0,0,0,2,0,0,0,0,0],
+                "David": [2,2,2,2,2,0,2,2,0,0,0,0],
+                "Shannon/Tyler": [2,2,2,2,2,2,2,2,2,2,2,2],
+                "Danielle": [2,2,0,0,0,0,0,0,0,0,0,0],
+                "Debbie": [2,2,2,2,2,2,2,0,0,0,2,0],
+                "Alex": [2,2,2,2,2,2,2,2,2,2,2,2],
+                "Lindsay": [2,2,2,2,2,2,0,2,2,2,2,2],
             },
             eliminationTimeline: [
                 { week:12, contestant:"Thien An", reason:"Thien An was voted out in Episode 12 and went home with her Shot in the Dark unplayed (−0.5 pts), earning no survival points. Jelly won the individual reward (+2 pts) and the title quote (+0.25 pts); Mike P won individual immunity (+2 pts) and was taken on reward (+1 pt) alongside Sharonda. Five players remain." },
