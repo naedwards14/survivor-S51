@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 32; // Finale scored; Sharonda wins
+        const DATA_VERSION = 33; // Neil/Julie attendance: miss Ep7, Ep8
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -823,8 +823,8 @@ const SurvivorLeague = () => {
             attendanceData: {
                 "Jack": [2,2,0,0,0,0,2,0,0,0,0,0],
                 "Mel": [2,0,2,2,2,2,2,2,2,2,2,2],
-                "Julie": [2,2,2,2,2,2,2,2,0,2,0,2],
-                "Neil": [2,2,2,2,2,2,2,2,0,2,0,2],
+                "Julie": [2,2,2,2,2,2,0,0,0,2,0,2],
+                "Neil": [2,2,2,2,2,2,0,0,0,2,0,2],
                 "Grayson": [2,2,2,0,2,2,2,0,2,0,0,0],
                 "Brett/Emma": [2,0,0,0,0,2,0,0,0,0,0,0],
                 "Dan": [2,2,2,2,2,0,2,2,2,2,2,2],
