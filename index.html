@@ -389,7 +389,7 @@ const SurvivorLeague = () => {
     const [expandedPlayer, setExpandedPlayer] = useState(null);
 
     const getInitialData = () => {
-        const DATA_VERSION = 31; // Attendance through Ep12 synced to sheet
+        const DATA_VERSION = 32; // Finale scored; Sharonda wins
         const savedVersion = localStorage.getItem('survivor51DataVersion');
         if (savedVersion != DATA_VERSION) {
             localStorage.removeItem('survivor51LeagueData');
@@ -403,25 +403,25 @@ const SurvivorLeague = () => {
                 // ── TOKA TRIBE (Yellow) ──
                 { name:"Aaliyah",  tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:1,    advantages:[] },
                 { name:"Thien An", tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:12,   advantages:[] },
-                { name:"Jelly",    tribe:"Savu",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Jelly",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:13,   advantages:[] },
                 { name:"Brady",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:7,    advantages:[] },
                 { name:"Kilby",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:8,    advantages:[] },
-                { name:"Devin",    tribe:"Savu",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Devin",    tribe:"Finalist",  originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Jenna",    tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:4,    advantages:[] },
                 { name:"Maggie",   tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:10,   advantages:[] },
-                { name:"Mike P",   tribe:"Toka",      originalTribe:"Toka", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Mike P",   tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:13,   advantages:[] },
                 { name:"Patt",     tribe:"Voted Out", originalTribe:"Toka", eliminated:true,  eliminatedWeek:3,    advantages:[] },
                 // ── SAVU TRIBE (Purple) ──
                 { name:"Alexis",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:5,    advantages:[] },
                 { name:"Ana",      tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:2,    advantages:[] },
                 { name:"Carter",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:10,   advantages:[] },
                 { name:"Cristian", tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:11,   advantages:[] },
-                { name:"Eric",     tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Eric",     tribe:"Finalist",  originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
                 { name:"Kristin",  tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:8,    advantages:[] },
                 { name:"Linnea",   tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:5,    advantages:[] },
                 { name:"Ori",      tribe:"Voted Out", originalTribe:"Savu", eliminated:true,  eliminatedWeek:6,    advantages:[] },
                 { name:"Rob",      tribe:"Quit",      originalTribe:"Savu", eliminated:true,  eliminatedWeek:3,    advantages:[] },
-                { name:"Sharonda", tribe:"Dina",      originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
+                { name:"Sharonda", tribe:"Winner",    originalTribe:"Savu", eliminated:false, eliminatedWeek:null, advantages:[] },
                 // ── EXILE ──
                 { name:"Lewis",    tribe:"Voted Out", originalTribe:"Exile", eliminated:true,  eliminatedWeek:9,    advantages:[] },
             ],
@@ -510,10 +510,13 @@ const SurvivorLeague = () => {
                     "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":2.0,
                     "Lewis":0
                 },
-                ...Object.fromEntries(Array.from({length:1},(_,i)=>[i+13, Object.fromEntries([
-                    "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
-                    "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
-                ].map(n=>[n,0]))]))
+                13: {
+                    "Aaliyah":0,  "Thien An":0,   "Jelly":1.0,  "Brady":0,    "Kilby":0,
+                    "Devin":4.0,  "Jenna":0,       "Maggie":0,   "Mike P":-0.5,"Patt":0,
+                    "Alexis":0,   "Ana":0,          "Carter":0,   "Cristian":0, "Eric":5.25,
+                    "Kristin":0,  "Linnea":0,       "Ori":0,      "Rob":0,      "Sharonda":17.0,
+                    "Lewis":0
+                },
             },
             weeklyCheckboxStates: {
                 1: {
@@ -781,10 +784,19 @@ const SurvivorLeague = () => {
                     "Sharonda": { taken_reward:true, postmerge_survive:true },
                     "Lewis":    {},
                 },
-                ...Object.fromEntries(Array.from({length:1},(_,i)=>[i+13, Object.fromEntries([
-                    "Aaliyah","Thien An","Jelly","Brady","Kilby","Devin","Jenna","Maggie","Mike P","Patt",
-                    "Alexis","Ana","Carter","Cristian","Eric","Kristin","Linnea","Ori","Rob","Sharonda","Lewis"
-                ].map(n=>[n,{}]))]))
+                13: {
+                    "Aaliyah":  {}, "Thien An": {},
+                    "Jelly":    { postmerge_survive:true, voted_out:true },
+                    "Brady":    {}, "Kilby":    {},
+                    "Devin":    { postmerge_survive:true, final_group:true },
+                    "Jenna":    {}, "Maggie":   {},
+                    "Mike P":   { shot_in_dark:true, voted_out:true },
+                    "Patt":     {}, "Alexis":   {}, "Ana":      {}, "Carter":   {}, "Cristian": {},
+                    "Eric":     { individual_immunity:true, title_quote:true, postmerge_survive:true, final_group:true },
+                    "Kristin":  {}, "Linnea":   {}, "Ori":      {}, "Rob":      {},
+                    "Sharonda": { individual_immunity:true, postmerge_survive:true, final_group:true, vote_final:true, won_survivor:true },
+                    "Lewis":    {},
+                },
             },
             draftData: [
                 { player:"Jack",         picks:["Mike P","Patt","Jenna","Lewis","Linnea","Eric"], left:0 },
@@ -831,6 +843,8 @@ const SurvivorLeague = () => {
                 "Lindsay": [2,2,2,2,2,2,0,2,2,2,2,2],
             },
             eliminationTimeline: [
+                { week:13, contestant:"Mike P", reason:"Mike P was eliminated in the finale and went home with his Shot in the Dark unplayed (−0.5 pts)." },
+                { week:13, contestant:"Jelly", reason:"Jelly lost the fire-making challenge to Devin in the finale, earning 1 pt for surviving. Devin's fire win counted as a second survived elimination (+2 pts total for surviving). Sharonda, Devin and Eric made the final group (+2 pts each). Eric and Sharonda each won an individual immunity (+2 pts) and Eric earned the title quote (+0.25 pts). Sharonda won Survivor 51 (+7.5 pts) with 9 jury votes (+4.5 pts)." },
                 { week:12, contestant:"Thien An", reason:"Thien An was voted out in Episode 12 and went home with her Shot in the Dark unplayed (−0.5 pts), earning no survival points. Jelly won the individual reward (+2 pts) and the title quote (+0.25 pts); Mike P won individual immunity (+2 pts) and was taken on reward (+1 pt) alongside Sharonda. Five players remain." },
                 { week:11, contestant:"Cristian", reason:"Cristian Cardenas was voted out in Episode 11 with Carter's Hidden Idol in his pocket (−3 pts). He chose not to play his Shot in the Dark (−0.5 pts). Sharonda won individual immunity (+2 pts) and took Jelly on reward (+1 pt each). Eric earned the title quote (+0.25 pts). No advantages remain in the game. Six players remain." },
                 { week:10, contestant:"Carter", reason:"Carter Krull was voted out in Episode 10's double elimination, but passed his Hidden Idol to Cristian at tribal before the vote — no −3 penalty. He had the idol at tribal (+1 pt), earned the title quote (+0.25 pts), and was taken on an individual reward before tribal (+1 pt). He chose not to play his Shot in the Dark (−0.5 pts). Cristian won both individual immunity and an individual reward (+2 pts each), received Carter's idol (+1 pt), and now holds a Hidden Idol going forward. Mike P also won individual immunity." },
